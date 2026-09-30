@@ -18,3 +18,7 @@ dotenv
 # MySQL support (only needed if using MySQL instead of SQLite)
 # mysqlclient==2.2.1
 
+# Render Deployment
+gunicorn==21.2.0
+dj-database-url==2.1.0
+psycopg2-binary==2.9.9

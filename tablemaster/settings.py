@@ -6,6 +6,7 @@ Production-ready Django Settings
 import os
 from dotenv import load_dotenv
 from pathlib import Path
+import dj_database_url
 
 # Build paths
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -17,7 +18,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 print("GEMINI_API_KEY =", GEMINI_API_KEY)
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
-
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 # Application definition
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -71,12 +74,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'tablemaster.wsgi.application'
 
-# Database - SQLite for development, MySQL for production
+# Database
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    'default': dj_database_url.config(
+        default='sqlite:///' + str(BASE_DIR / 'db.sqlite3'),
+        conn_max_age=600
+    )
 }
 
 # MySQL configuration (uncomment for production)
