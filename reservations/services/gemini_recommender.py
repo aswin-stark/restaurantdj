@@ -2,8 +2,6 @@ from google import genai
 from django.conf import settings
 import json
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
-
 
 def recommend_restaurants_with_gemini(
     occasion,
@@ -11,6 +9,10 @@ def recommend_restaurants_with_gemini(
     reservation_date,
     restaurants
 ):
+    if not settings.GEMINI_API_KEY:
+        raise ValueError("GEMINI_API_KEY is not configured.")
+
+    client = genai.Client(api_key=settings.GEMINI_API_KEY)
     restaurant_data = []
 
     for r in restaurants:

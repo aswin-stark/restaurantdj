@@ -396,6 +396,7 @@ def recommend_restaurants(
                 ),
             },
             "best_time": best_time,
+            "best_tables": best_tables,
             "available_table_count":
                 len(best_tables),
             "ai_result": best_ai_result,
@@ -404,13 +405,13 @@ def recommend_restaurants(
     if not candidate_restaurants:
         return []
 
-    gemini_rankings = (
-        recommend_restaurants_with_gemini(
+    final_results = []
+
+    try:
+        gemini_rankings = recommend_restaurants_with_gemini(
             occasion=occasion,
             members=members,
-            reservation_date=str(
-                reservation_date
-            ),
+            reservation_date=str(reservation_date),
             restaurants=[
                 {
                     "id": r["id"],
@@ -418,67 +419,74 @@ def recommend_restaurants(
                     "rating": r["rating"],
                     "reviews": r["reviews"],
                     "cuisines": r["cuisines"],
-                    "available_time":
-                        r["available_time"],
-                    "price_range":
-                        r["price_range"],
-                    "features":
-                        r["features"],
+                    "available_time": r["available_time"],
+                    "price_range": r["price_range"],
+                    "features": r["features"],
                 }
                 for r in candidate_restaurants
             ],
         )
-    )
 
-    final_results = []
+        for ranking in gemini_rankings:
+            restaurant_data = next(
+                (r for r in candidate_restaurants if r["id"] == ranking["restaurant_id"]),
+                None,
+            )
+            if not restaurant_data:
+                continue
 
-    for ranking in gemini_rankings:
-
-        restaurant_data = next(
-            (
-                r
-                for r in candidate_restaurants
-                if r["id"]
-                == ranking["restaurant_id"]
-            ),
-            None
-        )
-
-        if not restaurant_data:
-            continue
-
-        final_results.append({
-            "restaurant":
+            reason = ranking.get("reason", "")
+            match_reasons = [reason] if reason else _build_match_reasons(
                 restaurant_data["restaurant"],
-            "recommended_time":
+                occasion_config,
                 restaurant_data["best_time"],
-            "recommended_time_display":
-                restaurant_data[
-                    "available_time"
-                ],
-            "available_table_count":
-                restaurant_data[
-                    "available_table_count"
-                ],
-            "score":
-                ranking.get(
-                    "score",
-                    0
-                ),
-            "gemini_reason":
-                ranking.get(
-                    "reason",
-                    ""
-                ),
-            "occasion_label":
-                occasion_config["label"],
-            "occasion_emoji":
-                occasion_config["emoji"],
-            "ai_table_result":
-                restaurant_data[
-                    "ai_result"
-                ],
-        })
+                restaurant_data["best_tables"],
+                restaurant_data["ai_result"] or {},
+            )
+
+            final_results.append({
+                "restaurant": restaurant_data["restaurant"],
+                "recommended_time": restaurant_data["best_time"],
+                "recommended_time_display": restaurant_data["available_time"],
+                "available_table_count": restaurant_data["available_table_count"],
+                "score": ranking.get("score", 0),
+                "gemini_reason": reason,
+                "match_reasons": match_reasons,
+                "occasion_label": occasion_config["label"],
+                "occasion_emoji": occasion_config["emoji"],
+                "ai_table_result": restaurant_data["ai_result"],
+            })
+    except Exception as exc:
+        logger.warning("Gemini recommendation failed, falling back to local scoring: %s", exc)
+
+    if not final_results:
+        for restaurant_data in candidate_restaurants:
+            score = _score_restaurant(
+                restaurant=restaurant_data["restaurant"],
+                occasion_config=occasion_config,
+                available_tables=restaurant_data["best_tables"],
+                recommended_time=restaurant_data["best_time"],
+            )
+            match_reasons = _build_match_reasons(
+                restaurant_data["restaurant"],
+                occasion_config,
+                restaurant_data["best_time"],
+                restaurant_data["best_tables"],
+                restaurant_data["ai_result"] or {},
+            )
+            final_results.append({
+                "restaurant": restaurant_data["restaurant"],
+                "recommended_time": restaurant_data["best_time"],
+                "recommended_time_display": restaurant_data["available_time"],
+                "available_table_count": restaurant_data["available_table_count"],
+                "score": round(score, 2),
+                "gemini_reason": "",
+                "match_reasons": match_reasons,
+                "occasion_label": occasion_config["label"],
+                "occasion_emoji": occasion_config["emoji"],
+                "ai_table_result": restaurant_data["ai_result"],
+            })
+        final_results.sort(key=lambda x: x["score"], reverse=True)
 
     return final_results[:limit]
 
