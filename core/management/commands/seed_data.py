@@ -39,10 +39,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Dakshin Courtyard', 'city': 'Bengaluru', 'neighborhood': 'Jayanagar',
-        'address': '18, 11th Main Road, 4th Block, Jayanagar', 'state': 'Karnataka', 'pincode': '560011',
+        'name': 'Dakshin Courtyard', 'city': 'Chennai', 'neighborhood': 'Mylapore',
+        'address': '18, Luz Church Road, Mylapore', 'state': 'Tamil Nadu', 'pincode': '600004',
         'tagline': 'Banana-leaf feasts under heritage courtyard arches',
-        'description': 'Classic Karnataka, Kerala, and Andhra dishes served in an airy terracotta courtyard.',
+        'description': 'Classic Tamil, Kerala, and Andhra dishes served in an airy terracotta courtyard near Kapaleeshwarar Temple.',
         'price_range': 'mid', 'cuisines': ['South Indian'],
         'avg_rating': 4.6, 'total_reviews': 194, 'is_featured': False,
         'features': {'has_parking': True, 'has_outdoor_seating': True, 'is_kid_friendly': True, 'is_wheelchair_accessible': True},
@@ -52,10 +52,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Malabar Spice House', 'city': 'Kochi', 'neighborhood': 'Fort Kochi',
-        'address': '7, Princess Street, Fort Kochi', 'state': 'Kerala', 'pincode': '682001',
-        'tagline': 'Toddy-shop classics elevated by the sea',
-        'description': 'Fragrant appams, Syrian beef roast, and coconut-kissed curries in a restored Dutch-era bungalow.',
+        'name': 'Malabar Spice House', 'city': 'Chennai', 'neighborhood': 'Adyar',
+        'address': '7, Gandhi Nagar 1st Main Road, Adyar', 'state': 'Tamil Nadu', 'pincode': '600020',
+        'tagline': 'Coastal Kerala classics and wood-roasted spices',
+        'description': 'Fragrant appams, Malabar parotta, and coconut-kissed curries in a serene garden bungalow in Adyar.',
         'price_range': 'fine', 'cuisines': ['South Indian', 'Seafood'],
         'avg_rating': 4.8, 'total_reviews': 240, 'is_featured': True,
         'features': {'has_outdoor_seating': True, 'has_wifi': True, 'has_private_dining': True},
@@ -65,10 +65,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Tanjore Tiffin Room', 'city': 'Mumbai', 'neighborhood': 'Bandra West',
-        'address': '14, Pali Hill, Bandra West', 'state': 'Maharashtra', 'pincode': '400050',
-        'tagline': 'Warm South Indian comfort meets craft cocktails',
-        'description': 'Homestyle Tamilian dishes paired with botanical infusions in a cosy vintage bungalow.',
+        'name': 'Tanjore Tiffin Room', 'city': 'Chennai', 'neighborhood': 'T. Nagar',
+        'address': '14, Habibullah Road, T. Nagar', 'state': 'Tamil Nadu', 'pincode': '600017',
+        'tagline': 'Warm South Indian comfort meets craft beverages',
+        'description': 'Homestyle Tamilian dishes paired with botanical infusions in a cosy vintage bungalow in T. Nagar.',
         'price_range': 'fine', 'cuisines': ['South Indian'],
         'avg_rating': 4.5, 'total_reviews': 312, 'is_featured': False,
         'features': {'has_bar': True, 'has_wifi': True, 'has_valet': True, 'has_outdoor_seating': True},
@@ -79,8 +79,8 @@ RESTAURANTS = [
     },
     # ── North Indian ──────────────────────────────────────────────────────────
     {
-        'name': 'Bukhara Garden', 'city': 'Bengaluru', 'neighborhood': 'Indiranagar',
-        'address': '100 Feet Road, Indiranagar', 'state': 'Karnataka', 'pincode': '560038',
+        'name': 'Bukhara Garden', 'city': 'Chennai', 'neighborhood': 'Teynampet',
+        'address': '100, Anna Salai, Teynampet', 'state': 'Tamil Nadu', 'pincode': '600018',
         'tagline': 'Slow-simmered dals and live charcoal tandoors',
         'description': 'Robust North Indian cuisine. Our clay tandoor burns through the night for smoky kebabs and naans.',
         'price_range': 'fine', 'cuisines': ['North Indian'],
@@ -92,9 +92,9 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Dilli Darbar', 'city': 'Delhi', 'neighborhood': 'Khan Market',
-        'address': '24, Middle Lane, Khan Market', 'state': 'Delhi', 'pincode': '110003',
-        'tagline': 'Royal Mughlai flavours from Old Delhi',
+        'name': 'Dilli Darbar', 'city': 'Chennai', 'neighborhood': 'Egmore',
+        'address': '24, Pantheon Road, Egmore', 'state': 'Tamil Nadu', 'pincode': '600008',
+        'tagline': 'Royal Mughlai flavours in the heart of Egmore',
         'description': 'Velvety butter chicken, seekh kebabs, and saffron biryanis crafted with century-old spice blends.',
         'price_range': 'mid', 'cuisines': ['North Indian'],
         'avg_rating': 4.6, 'total_reviews': 410, 'is_featured': False,
@@ -105,10 +105,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Haveli Heritage', 'city': 'Jaipur', 'neighborhood': 'C-Scheme',
-        'address': '9, Prithviraj Road, C-Scheme', 'state': 'Rajasthan', 'pincode': '302001',
-        'tagline': 'Rajasthani royalty served under candlelit jharokhas',
-        'description': 'Laal maas, ker sangri, and royal thalis inside a sandstone haveli with live folk melodies.',
+        'name': 'Haveli Heritage', 'city': 'Chennai', 'neighborhood': 'Gopalapuram',
+        'address': '9, Cathedral Road, Gopalapuram', 'state': 'Tamil Nadu', 'pincode': '600086',
+        'tagline': 'Rajasthani royalty served under candlelit arches',
+        'description': 'Dal baati churma, smoky paneer tikka, and royal thalis inside an ornate sandstone-inspired dining hall.',
         'price_range': 'luxury', 'cuisines': ['North Indian'],
         'avg_rating': 4.9, 'total_reviews': 275, 'is_featured': True,
         'features': {'has_parking': True, 'has_valet': True, 'has_private_dining': True, 'has_outdoor_seating': True},
@@ -118,8 +118,8 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Pind Balluchi Grill', 'city': 'Pune', 'neighborhood': 'Koregaon Park',
-        'address': 'Lane 7, Koregaon Park', 'state': 'Maharashtra', 'pincode': '411001',
+        'name': 'Pind Balluchi Grill', 'city': 'Chennai', 'neighborhood': 'Velachery',
+        'address': '45, 100 Feet Bypass Road, Velachery', 'state': 'Tamil Nadu', 'pincode': '600042',
         'tagline': 'Hearty Punjabi dhaba spirit in a modern bistro',
         'description': 'Tandoori platters, sarson ka saag, and kulhad lassi in a lively family-friendly setting.',
         'price_range': 'budget', 'cuisines': ['North Indian'],
@@ -132,10 +132,10 @@ RESTAURANTS = [
     },
     # ── Chinese ───────────────────────────────────────────────────────────────
     {
-        'name': 'Dragon Palace', 'city': 'Hyderabad', 'neighborhood': 'Jubilee Hills',
-        'address': '17, Road No. 1, Jubilee Hills', 'state': 'Telangana', 'pincode': '500033',
+        'name': 'Dragon Palace', 'city': 'Chennai', 'neighborhood': 'Royapettah',
+        'address': '17, Whites Road, Royapettah', 'state': 'Tamil Nadu', 'pincode': '600014',
         'tagline': 'Imperial Cantonese dim sum and fiery Schezwan',
-        'description': 'Dim sum carts, Peking duck, and hand-pulled wok noodles in an opulent red-and-gold dining room.',
+        'description': 'Dim sum carts, crispy duck, and hand-pulled wok noodles in an opulent red-and-gold dining room.',
         'price_range': 'mid', 'cuisines': ['Chinese'],
         'avg_rating': 4.5, 'total_reviews': 230, 'is_featured': False,
         'features': {'has_parking': True, 'has_wifi': True, 'accepts_large_groups': True, 'is_kid_friendly': True},
@@ -145,10 +145,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Tangra Wok House', 'city': 'Kolkata', 'neighborhood': 'Park Street',
-        'address': '55, Park Street, Mullick Bazar', 'state': 'West Bengal', 'pincode': '700016',
-        'tagline': 'Legendary Kolkata Chinatown flavours',
-        'description': 'Chilli chicken, crispy fried wontons, and smoky Hakka noodles celebrating Tangra heritage.',
+        'name': 'Tangra Wok House', 'city': 'Chennai', 'neighborhood': 'Kilpauk',
+        'address': '55, Poonamallee High Road, Kilpauk', 'state': 'Tamil Nadu', 'pincode': '600010',
+        'tagline': 'Legendary Indo-Chinese wok-tossed classics',
+        'description': 'Chilli chicken, crispy fried wontons, and smoky Hakka noodles celebrating classic Chinatown flavours.',
         'price_range': 'budget', 'cuisines': ['Chinese'],
         'avg_rating': 4.4, 'total_reviews': 315, 'is_featured': False,
         'features': {'has_wifi': True, 'is_kid_friendly': True, 'accepts_large_groups': True},
@@ -158,10 +158,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Jade Lantern', 'city': 'Mumbai', 'neighborhood': 'Lower Parel',
-        'address': 'High Street Phoenix, Lower Parel', 'state': 'Maharashtra', 'pincode': '400013',
+        'name': 'Jade Lantern', 'city': 'Chennai', 'neighborhood': 'Guindy',
+        'address': '32, Sardar Patel Road, Guindy', 'state': 'Tamil Nadu', 'pincode': '600032',
         'tagline': 'Contemporary Sichuan dining and tea pairings',
-        'description': 'Truffle edamame dumplings, mapo tofu, and smoked tea cocktails in a moody lantern-lit space.',
+        'description': 'Truffle edamame dumplings, mapo tofu, and smoked tea mocktails in a moody lantern-lit space.',
         'price_range': 'luxury', 'cuisines': ['Chinese', 'Japanese'],
         'avg_rating': 4.8, 'total_reviews': 198, 'is_featured': True,
         'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'has_wifi': True},
@@ -172,7 +172,7 @@ RESTAURANTS = [
     },
     {
         'name': 'Bamboo Pavilion', 'city': 'Chennai', 'neighborhood': 'Nungambakkam',
-        'address': '12, Khader Nawaz Khan Road', 'state': 'Tamil Nadu', 'pincode': '600006',
+        'address': '12, Khader Nawaz Khan Road, Nungambakkam', 'state': 'Tamil Nadu', 'pincode': '600034',
         'tagline': 'Artisanal dim sum and clay-pot specialities',
         'description': 'Fresh steamed bao, roasted garlic greens, and Schezwan hotpots served in tranquil bamboo-lined booths.',
         'price_range': 'mid', 'cuisines': ['Chinese'],
@@ -185,8 +185,8 @@ RESTAURANTS = [
     },
     # ── Italian ───────────────────────────────────────────────────────────────
     {
-        'name': 'Trattoria Roma', 'city': 'Delhi', 'neighborhood': 'Connaught Place',
-        'address': 'Block F, Connaught Place', 'state': 'Delhi', 'pincode': '110001',
+        'name': 'Trattoria Roma', 'city': 'Chennai', 'neighborhood': 'Vadapalani',
+        'address': '28, Arcot Road, Vadapalani', 'state': 'Tamil Nadu', 'pincode': '600026',
         'tagline': 'Hand-rolled pasta and wood-fired Neapolitan pies',
         'description': 'Rustic Italian warmth. Fresh pasta made daily with imported San Marzano tomatoes and aged parmesan.',
         'price_range': 'fine', 'cuisines': ['Italian', 'Continental'],
@@ -198,10 +198,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Osteria Bella Vista', 'city': 'Mumbai', 'neighborhood': 'Colaba',
-        'address': '31, Apollo Bunder, Colaba', 'state': 'Maharashtra', 'pincode': '400001',
-        'tagline': 'Coastal Tuscan cuisine overlooking the harbour',
-        'description': 'Burrata salads, black truffle tagliolini, and tiramisu paired with curated Italian vintages.',
+        'name': 'Osteria Bella Vista', 'city': 'Chennai', 'neighborhood': 'Neelankarai (ECR)',
+        'address': '31, East Coast Road, Neelankarai', 'state': 'Tamil Nadu', 'pincode': '600115',
+        'tagline': 'Coastal Tuscan cuisine overlooking the bay',
+        'description': 'Burrata salads, black truffle tagliolini, and tiramisu paired with curated sparkling infusions.',
         'price_range': 'luxury', 'cuisines': ['Italian'],
         'avg_rating': 4.8, 'total_reviews': 220, 'is_featured': True,
         'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'is_wheelchair_accessible': True},
@@ -211,8 +211,8 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Napoli Woodfire', 'city': 'Bengaluru', 'neighborhood': 'Koramangala',
-        'address': '80 Feet Road, 4th Block, Koramangala', 'state': 'Karnataka', 'pincode': '560034',
+        'name': 'Napoli Woodfire', 'city': 'Chennai', 'neighborhood': 'Sholinganallur (OMR)',
+        'address': '80, Rajiv Gandhi Salai (OMR), Sholinganallur', 'state': 'Tamil Nadu', 'pincode': '600119',
         'tagline': '48-hour fermented sourdough pizza and gelato',
         'description': 'Blistered Neapolitan crusts straight from our oak-fired oven alongside creamy risottos.',
         'price_range': 'mid', 'cuisines': ['Italian'],
@@ -224,9 +224,9 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Amalfi Terrace', 'city': 'Pune', 'neighborhood': 'Baner',
-        'address': '104, High Street, Baner', 'state': 'Maharashtra', 'pincode': '411045',
-        'tagline': 'Lemon-grove rooftop Italian dining',
+        'name': 'Amalfi Terrace', 'city': 'Chennai', 'neighborhood': 'Thiruvanmiyur',
+        'address': '104, LB Road, Thiruvanmiyur', 'state': 'Tamil Nadu', 'pincode': '600041',
+        'tagline': 'Breezy rooftop Italian dining near the beach',
         'description': 'Sun-drenched rooftop plates of gnocchi, wood-fired calzones, and classic espresso panna cotta.',
         'price_range': 'mid', 'cuisines': ['Italian', 'Continental'],
         'avg_rating': 4.4, 'total_reviews': 165, 'is_featured': False,
@@ -238,10 +238,10 @@ RESTAURANTS = [
     },
     # ── Continental ───────────────────────────────────────────────────────────
     {
-        'name': 'The Verandah Bistro', 'city': 'Bengaluru', 'neighborhood': 'Lavelle Road',
-        'address': '22, Lavelle Road', 'state': 'Karnataka', 'pincode': '560001',
+        'name': 'The Verandah Bistro', 'city': 'Chennai', 'neighborhood': 'Kodambakkam',
+        'address': '22, Kodambakkam High Road', 'state': 'Tamil Nadu', 'pincode': '600024',
         'tagline': 'All-day European brunch and candlelit grills',
-        'description': 'Eggs Benedict, herb-crusted salmon, and artisanal steaks served in a glasshouse surrounded by banyans.',
+        'description': 'Eggs Benedict, herb-crusted fish, and artisanal steaks served in a glasshouse surrounded by trees.',
         'price_range': 'fine', 'cuisines': ['Continental'],
         'avg_rating': 4.7, 'total_reviews': 290, 'is_featured': True,
         'features': {'has_parking': True, 'has_outdoor_seating': True, 'has_bar': True, 'has_wifi': True},
@@ -251,10 +251,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Saffron & Sage', 'city': 'Delhi', 'neighborhood': 'Mehrauli',
-        'address': 'Ambawatta One, Mehrauli', 'state': 'Delhi', 'pincode': '110030',
-        'tagline': 'Modern European tasting menus with Qutub views',
-        'description': 'Seasonal tasting plates, slow-braised lamb shanks, and rooftop sundowners facing historic monuments.',
+        'name': 'Saffron & Sage', 'city': 'Chennai', 'neighborhood': 'Boat Club Road',
+        'address': '15, Boat Club Road, RA Puram', 'state': 'Tamil Nadu', 'pincode': '600028',
+        'tagline': 'Modern European tasting menus in RA Puram',
+        'description': 'Seasonal tasting plates, slow-braised lamb shanks, and curated desserts in an elegant setting.',
         'price_range': 'luxury', 'cuisines': ['Continental'],
         'avg_rating': 4.8, 'total_reviews': 210, 'is_featured': True,
         'features': {'has_valet': True, 'has_outdoor_seating': True, 'has_bar': True, 'has_private_dining': True},
@@ -264,10 +264,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Le Petit Jardin', 'city': 'Kolkata', 'neighborhood': 'Ballygunge',
-        'address': '8, Ballygunge Circular Road', 'state': 'West Bengal', 'pincode': '700019',
+        'name': 'Le Petit Jardin', 'city': 'Chennai', 'neighborhood': 'Ashok Nagar',
+        'address': '8, 10th Avenue, Ashok Nagar', 'state': 'Tamil Nadu', 'pincode': '600083',
         'tagline': 'French-inspired café plates and warm pastries',
-        'description': 'Quiche Lorraine, ratatouille, and roasted chicken in a quiet garden bungalow.',
+        'description': 'Quiche, ratatouille, and herb-roasted chicken in a quiet garden bungalow in Ashok Nagar.',
         'price_range': 'mid', 'cuisines': ['Continental'],
         'avg_rating': 4.5, 'total_reviews': 176, 'is_featured': False,
         'features': {'has_wifi': True, 'has_outdoor_seating': True, 'is_wheelchair_accessible': True},
@@ -277,8 +277,8 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Copper Kettle Grill', 'city': 'Hyderabad', 'neighborhood': 'Banjara Hills',
-        'address': 'Road No. 12, Banjara Hills', 'state': 'Telangana', 'pincode': '500034',
+        'name': 'Copper Kettle Grill', 'city': 'Chennai', 'neighborhood': 'Porur',
+        'address': '64, Mount Poonamallee Road, Porur', 'state': 'Tamil Nadu', 'pincode': '600116',
         'tagline': 'Wood-grilled steaks, burgers, and comfort soups',
         'description': 'Relaxed continental fare with sizzling platters, mac and cheese, and freshly baked sourdough.',
         'price_range': 'budget', 'cuisines': ['Continental'],
@@ -291,10 +291,10 @@ RESTAURANTS = [
     },
     # ── Japanese ──────────────────────────────────────────────────────────────
     {
-        'name': 'Sakura House', 'city': 'Mumbai', 'neighborhood': 'Bandra West',
-        'address': 'Linking Road, Bandra West', 'state': 'Maharashtra', 'pincode': '400050',
+        'name': 'Sakura House', 'city': 'Chennai', 'neighborhood': 'Alwarpet',
+        'address': '3, TTK Road, Alwarpet', 'state': 'Tamil Nadu', 'pincode': '600018',
         'tagline': 'Edomae sushi counter and robata grill',
-        'description': 'Tokyo-trained chefs bring authentic sushi, sashimi, and charcoal robatayaki to Mumbai.',
+        'description': 'Tokyo-trained chefs bring authentic sushi, sashimi, and charcoal robatayaki to Alwarpet.',
         'price_range': 'luxury', 'cuisines': ['Japanese'],
         'avg_rating': 4.9, 'total_reviews': 260, 'is_featured': True,
         'features': {'has_wifi': True, 'has_bar': True, 'has_private_dining': True, 'has_valet': True},
@@ -304,9 +304,9 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Kuro Ramen Bar', 'city': 'Bengaluru', 'neighborhood': 'MG Road',
-        'address': '45, Church Street, off MG Road', 'state': 'Karnataka', 'pincode': '560001',
-        'tagline': '18-hour tonkotsu broth and crispy gyoza',
+        'name': 'Kuro Ramen Bar', 'city': 'Chennai', 'neighborhood': 'Perungudi (OMR)',
+        'address': '45, OMR Main Road, Perungudi', 'state': 'Tamil Nadu', 'pincode': '600096',
+        'tagline': '18-hour slow-simmered broth and crispy gyoza',
         'description': 'Steaming bowls of ramen, katsu curry, and matcha desserts in an intimate Tokyo-style bar.',
         'price_range': 'mid', 'cuisines': ['Japanese'],
         'avg_rating': 4.6, 'total_reviews': 320, 'is_featured': False,
@@ -317,10 +317,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Zen Izakaya', 'city': 'Delhi', 'neighborhood': 'Vasant Vihar',
-        'address': 'Basant Lok Market, Vasant Vihar', 'state': 'Delhi', 'pincode': '110057',
-        'tagline': 'Late-night yakitori, sake flights, and sashimi',
-        'description': 'Energetic Japanese gastropub serving skewers off binchotan charcoal alongside artisanal rolls.',
+        'name': 'Zen Izakaya', 'city': 'Chennai', 'neighborhood': 'K.K. Nagar',
+        'address': '19, PT Rajan Salai, K.K. Nagar', 'state': 'Tamil Nadu', 'pincode': '600078',
+        'tagline': 'Yakitori skewers, donburi bowls, and sashimi',
+        'description': 'Energetic Japanese gastropub serving skewers off binchotan charcoal alongside artisanal sushi rolls.',
         'price_range': 'fine', 'cuisines': ['Japanese'],
         'avg_rating': 4.7, 'total_reviews': 185, 'is_featured': False,
         'features': {'has_bar': True, 'has_wifi': True, 'has_private_dining': True, 'has_parking': True},
@@ -330,8 +330,8 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Okinawa Kitchen', 'city': 'Chennai', 'neighborhood': 'Alwarpet',
-        'address': '3, Boat Club Road, Alwarpet', 'state': 'Tamil Nadu', 'pincode': '600028',
+        'name': 'Okinawa Kitchen', 'city': 'Chennai', 'neighborhood': 'Mogappair',
+        'address': '11, Nolambur Main Road, Mogappair West', 'state': 'Tamil Nadu', 'pincode': '600037',
         'tagline': 'Minimalist teppanyaki and handcrafted sushi',
         'description': 'Live teppan counters, crisp tempura, and fresh seafood nigiri in a serene zen dining room.',
         'price_range': 'fine', 'cuisines': ['Japanese', 'Seafood'],
@@ -344,10 +344,10 @@ RESTAURANTS = [
     },
     # ── Mexican ───────────────────────────────────────────────────────────────
     {
-        'name': 'Casa Guadalajara', 'city': 'Mumbai', 'neighborhood': 'Andheri West',
-        'address': 'Veera Desai Road, Andheri West', 'state': 'Maharashtra', 'pincode': '400053',
-        'tagline': 'Heirloom corn tacos, tableside guac, and mezcal',
-        'description': 'Vibrant Mexican cantina serving slow-braised birria tacos, enchiladas verdes, and churros.',
+        'name': 'Casa Guadalajara', 'city': 'Chennai', 'neighborhood': 'Injambakkam (ECR)',
+        'address': '52, East Coast Road, Injambakkam', 'state': 'Tamil Nadu', 'pincode': '600115',
+        'tagline': 'Heirloom corn tacos, tableside guac, and churros',
+        'description': 'Vibrant Mexican cantina serving slow-braised tacos, enchiladas verdes, and warm cinnamon churros.',
         'price_range': 'mid', 'cuisines': ['Mexican'],
         'avg_rating': 4.5, 'total_reviews': 215, 'is_featured': True,
         'features': {'has_bar': True, 'has_wifi': True, 'has_outdoor_seating': True, 'accepts_large_groups': True},
@@ -357,8 +357,8 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'El Fuego Cantina', 'city': 'Bengaluru', 'neighborhood': 'HSR Layout',
-        'address': '27th Main Road, Sector 1, HSR Layout', 'state': 'Karnataka', 'pincode': '560102',
+        'name': 'El Fuego Cantina', 'city': 'Chennai', 'neighborhood': 'Tambaram',
+        'address': '27, GST Road, Tambaram West', 'state': 'Tamil Nadu', 'pincode': '600045',
         'tagline': 'Smoky chipotle grills and street-style quesadillas',
         'description': 'Freshly pressed tortillas, loaded nachos, and smoky fajitas in a lively patio hangout.',
         'price_range': 'budget', 'cuisines': ['Mexican'],
@@ -370,10 +370,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Azteca Rooftop', 'city': 'Delhi', 'neighborhood': 'Hauz Khas',
-        'address': '19, Hauz Khas Village', 'state': 'Delhi', 'pincode': '110016',
-        'tagline': 'Oaxacan moles and sunset margaritas',
-        'description': 'Chef-crafted moles, ceviche tostadas, and tequila flights above the treetops of Deer Park.',
+        'name': 'Azteca Rooftop', 'city': 'Chennai', 'neighborhood': 'Chromepet',
+        'address': '19, CLC Works Road, Chromepet', 'state': 'Tamil Nadu', 'pincode': '600044',
+        'tagline': 'Oaxacan moles and sunset mocktail flights',
+        'description': 'Chef-crafted moles, crispy tostadas, and sizzling fajita platters on a breezy rooftop.',
         'price_range': 'fine', 'cuisines': ['Mexican'],
         'avg_rating': 4.6, 'total_reviews': 190, 'is_featured': False,
         'features': {'has_bar': True, 'has_outdoor_seating': True, 'has_wifi': True},
@@ -384,10 +384,10 @@ RESTAURANTS = [
     },
     # ── Seafood ───────────────────────────────────────────────────────────────
     {
-        'name': 'The Coral Shack', 'city': 'Goa', 'neighborhood': 'Anjuna',
-        'address': 'Beach Road, Anjuna', 'state': 'Goa', 'pincode': '403509',
-        'tagline': 'Catch-of-the-day grills right by the waves',
-        'description': 'Goan prawn curry, butter-garlic crab, and charcoal-grilled pomfret with ocean breezes.',
+        'name': 'The Coral Shack', 'city': 'Chennai', 'neighborhood': 'Royapuram',
+        'address': '6, Ennore High Road, Royapuram', 'state': 'Tamil Nadu', 'pincode': '600013',
+        'tagline': 'Catch-of-the-day grills straight from Kasimedu',
+        'description': 'Fresh prawn curry, butter-garlic crab, and charcoal-grilled pomfret sourced daily from Kasimedu harbour.',
         'price_range': 'mid', 'cuisines': ['Seafood', 'South Indian'],
         'avg_rating': 4.7, 'total_reviews': 380, 'is_featured': True,
         'features': {'has_outdoor_seating': True, 'has_bar': True, 'has_parking': True, 'is_kid_friendly': True},
@@ -400,7 +400,7 @@ RESTAURANTS = [
         'name': 'Marina Bay Catch', 'city': 'Chennai', 'neighborhood': 'Besant Nagar',
         'address': '25, Elliot Beach Road, Besant Nagar', 'state': 'Tamil Nadu', 'pincode': '600090',
         'tagline': 'Fresh coastal catch and pepper-fried prawns',
-        'description': 'Daily auction seafood cooked in classic coastal Tamil, Konkan, and continental styles.',
+        'description': 'Daily catch seafood cooked in classic coastal Tamil, Konkan, and continental styles at Elliot Beach.',
         'price_range': 'fine', 'cuisines': ['Seafood'],
         'avg_rating': 4.6, 'total_reviews': 245, 'is_featured': False,
         'features': {'has_parking': True, 'has_outdoor_seating': True, 'is_wheelchair_accessible': True, 'has_wifi': True},
@@ -410,10 +410,10 @@ RESTAURANTS = [
         ],
     },
     {
-        'name': 'Konkan Harbour', 'city': 'Mumbai', 'neighborhood': 'Worli',
-        'address': '88, Worli Sea Face', 'state': 'Maharashtra', 'pincode': '400018',
-        'tagline': 'Bombay duck, crab ghee roast, and sea views',
-        'description': 'Refined Konkan and Malvani seafood classics overlooking the Arabian Sea.',
+        'name': 'Konkan Harbour', 'city': 'Chennai', 'neighborhood': 'Triplicane',
+        'address': '88, Kamarajar Salai, Triplicane', 'state': 'Tamil Nadu', 'pincode': '600005',
+        'tagline': 'Coastal masala grills and crab ghee roast by Marina',
+        'description': 'Refined coastal seafood classics overlooking Marina Beach along Kamarajar Salai.',
         'price_range': 'luxury', 'cuisines': ['Seafood', 'North Indian'],
         'avg_rating': 4.8, 'total_reviews': 270, 'is_featured': True,
         'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'has_wifi': True},
@@ -484,35 +484,39 @@ class Command(BaseCommand):
         from datetime import time as t
 
         owner = User.objects.filter(role='admin').first()
-        n = 0
+        created_count = 0
+        updated_count = 0
 
         for idx, d in enumerate(RESTAURANTS):
             slug = slugify(d['name'])
-            if Restaurant.objects.filter(slug=slug).exists():
-                continue
-
             avg_rating = d.get('avg_rating', round(random.uniform(4.2, 4.9), 2))
-            rest = Restaurant.objects.create(
-                name=d['name'], slug=slug, owner=owner,
-                tagline=d.get('tagline', ''),
-                description=d['description'],
-                address=d['address'], city=d['city'],
-                neighborhood=d.get('neighborhood', ''),
-                state=d['state'], pincode=d['pincode'],
-                phone=f'+91 9{random.randint(100000000,999999999)}',
-                price_range=d['price_range'],
-                status='active',
-                is_featured=d.get('is_featured', False),
-                is_verified=True,
-                avg_rating=avg_rating,
-                total_reviews=d.get('total_reviews', random.randint(40, 320)),
-                food_rating=avg_rating,
-                service_rating=max(4.0, round(avg_rating - 0.1, 2)),
-                ambiance_rating=min(5.0, round(avg_rating + 0.1, 2)),
-                cover_image_url=d.get('cover_image_url', COVER_IMAGES[idx % len(COVER_IMAGES)]),
-                opening_time=t(11, 0), closing_time=t(23, 0),
+            defaults = {
+                'name': d['name'],
+                'owner': owner,
+                'tagline': d.get('tagline', ''),
+                'description': d['description'],
+                'address': d['address'],
+                'city': d['city'],
+                'neighborhood': d.get('neighborhood', ''),
+                'state': d['state'],
+                'pincode': d['pincode'],
+                'phone': f'+91 9{random.randint(100000000,999999999)}',
+                'price_range': d['price_range'],
+                'status': 'active',
+                'is_featured': d.get('is_featured', False),
+                'is_verified': True,
+                'avg_rating': avg_rating,
+                'total_reviews': d.get('total_reviews', random.randint(40, 320)),
+                'food_rating': avg_rating,
+                'service_rating': max(4.0, round(avg_rating - 0.1, 2)),
+                'ambiance_rating': min(5.0, round(avg_rating + 0.1, 2)),
+                'cover_image_url': d.get('cover_image_url', COVER_IMAGES[idx % len(COVER_IMAGES)]),
+                'opening_time': t(11, 0),
+                'closing_time': t(23, 0),
                 **d.get('features', {}),
-            )
+            }
+
+            rest, created = Restaurant.objects.update_or_create(slug=slug, defaults=defaults)
 
             for cname in d['cuisines']:
                 try:
@@ -520,16 +524,17 @@ class Command(BaseCommand):
                 except CuisineType.DoesNotExist:
                     pass
 
-            for num, cap, ttype, floor, section in d['tables']:
-                Table.objects.create(
-                    restaurant=rest, table_number=num, capacity=cap,
-                    table_type=ttype, floor=floor, section=section, is_active=True,
-                    has_window_view=(ttype == 'window'),
-                    is_private=(ttype == 'private'),
-                    is_outdoor=(ttype == 'outdoor'),
-                    is_round=(ttype == 'round'),
-                    is_accessible=(floor == 1 and ttype in ('standard', 'booth')),
-                )
+            if not rest.tables.exists():
+                for num, cap, ttype, floor, section in d['tables']:
+                    Table.objects.create(
+                        restaurant=rest, table_number=num, capacity=cap,
+                        table_type=ttype, floor=floor, section=section, is_active=True,
+                        has_window_view=(ttype == 'window'),
+                        is_private=(ttype == 'private'),
+                        is_outdoor=(ttype == 'outdoor'),
+                        is_round=(ttype == 'round'),
+                        is_accessible=(floor == 1 and ttype in ('standard', 'booth')),
+                    )
 
             # Operating hours (integers 0=Mon … 6=Sun)
             for day_int in range(7):
@@ -537,6 +542,9 @@ class Command(BaseCommand):
                     restaurant=rest, day_of_week=day_int,
                     defaults={'open_time': t(11, 0), 'close_time': t(23, 0), 'is_open': True},
                 )
-            n += 1
+            if created:
+                created_count += 1
+            else:
+                updated_count += 1
 
-        self.stdout.write(f'  Restaurants: {n} created')
+        self.stdout.write(f'  Restaurants: {created_count} created, {updated_count} updated')

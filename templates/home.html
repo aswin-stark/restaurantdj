@@ -176,12 +176,12 @@ endblock %} {% block body_class %}home-page{% endblock %} {% block navbar_class
   }
 
   .restaurant-card:hover {
-    transform: translateY(-6px);
-    border-color: #d1d5db;
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+    border-color: rgba(212, 175, 55, 0.55);
     border-radius: 20px;
     box-shadow:
-      0 0 0 1px rgba(255, 255, 255, 0.9),
-      0 12px 30px rgba(0, 0, 0, 0.12);
+      0 0 0 1px rgba(212, 175, 55, 0.35),
+      0 18px 38px rgba(0, 0, 0, 0.45);
   }
   /* =========================
    Equal Image Height
@@ -782,10 +782,10 @@ endblock %} {% block body_class %}home-page{% endblock %} {% block navbar_class
               class="hc-img"
             />
             <div class="hc-overlay">
-              <div class="hc-name">La Maison Dorée</div>
+              <div class="hc-name">The Madras Kitchen</div>
               <div class="hc-meta">
                 <span><i class="bi bi-star-fill"></i> 4.9</span>
-                <span><i class="bi bi-geo-alt-fill"></i> South Mumbai</span>
+                <span><i class="bi bi-geo-alt-fill"></i> Anna Nagar, Chennai</span>
               </div>
             </div>
           </div>

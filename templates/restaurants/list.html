@@ -107,7 +107,7 @@
       {% if restaurants %}
         <div class="row g-4">
           {% for r in restaurants %}
-          <div class="col-sm-6 col-xl-4 fade-up">
+          <div class="col-sm-6 col-xl-4 d-flex fade-up">
             <div class="tm-card restaurant-card" onclick="window.location='{% url 'restaurant_detail' r.slug %}'">
               <div class="restaurant-card-img-wrap">
                 <img src="{{ r.primary_image }}" alt="{{ r.name }}" class="restaurant-card-img"
@@ -127,7 +127,9 @@
                   <span style="color:var(--tm-gold);font-size:.85rem;white-space:nowrap;">{{ r.price_symbol }}</span>
                 </div>
                 <div class="restaurant-meta">
-                  <span><i class="bi bi-geo-alt-fill"></i> {{ r.city }}{% if r.neighborhood %}, {{ r.neighborhood }}{% endif %}</span>
+                  <span class="restaurant-meta-location" title="{{ r.city }}{% if r.neighborhood %}, {{ r.neighborhood }}{% endif %}">
+                    <i class="bi bi-geo-alt-fill"></i> {{ r.city }}{% if r.neighborhood %}, {{ r.neighborhood }}{% endif %}
+                  </span>
                   <span class="star-rating">
                     ★ {{ r.avg_rating|floatformat:1 }}
                     <span class="count">({{ r.total_reviews }})</span>
@@ -147,18 +149,18 @@
           {% endfor %}
         </div>
 
-        {% if restaurants.has_other_pages %}
+        {% if page_obj.has_other_pages %}
         <div class="tm-pagination">
-          {% if restaurants.has_previous %}
-            <a href="{% querystring page=restaurants.previous_page_number %}" class="page-btn"><i class="bi bi-chevron-left"></i></a>
+          {% if page_obj.has_previous %}
+            <a href="{% querystring page=page_obj.previous_page_number %}" class="page-btn"><i class="bi bi-chevron-left"></i></a>
           {% endif %}
-          {% for num in restaurants.paginator.page_range %}
-            {% if num > restaurants.number|add:'-4' and num < restaurants.number|add:'4' %}
-            <a href="{% querystring page=num %}" class="page-btn {% if restaurants.number == num %}active{% endif %}">{{ num }}</a>
+          {% for num in page_obj.paginator.page_range %}
+            {% if num > page_obj.number|add:'-4' and num < page_obj.number|add:'4' %}
+            <a href="{% querystring page=num %}" class="page-btn {% if page_obj.number == num %}active{% endif %}">{{ num }}</a>
             {% endif %}
           {% endfor %}
-          {% if restaurants.has_next %}
-            <a href="{% querystring page=restaurants.next_page_number %}" class="page-btn"><i class="bi bi-chevron-right"></i></a>
+          {% if page_obj.has_next %}
+            <a href="{% querystring page=page_obj.next_page_number %}" class="page-btn"><i class="bi bi-chevron-right"></i></a>
           {% endif %}
         </div>
         {% endif %}

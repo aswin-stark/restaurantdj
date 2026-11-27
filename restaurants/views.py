@@ -13,7 +13,7 @@ class RestaurantListView(ListView):
     model = Restaurant
     template_name = 'restaurants/list.html'
     context_object_name = 'restaurants'
-    paginate_by = 12
+    paginate_by = 36
 
     def get_queryset(self):
         qs = Restaurant.objects.filter(

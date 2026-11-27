@@ -71,16 +71,203 @@ const TM = {
   onScroll();
 })();
 
-/* ── Fade-up Animations ────────────────────────────────────────── */
+/* ── Scroll Reveal (3D Entrance across all pages) ──────────────── */
 (function initFadeUp() {
-  const els = document.querySelectorAll('.fade-up');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const autoSelectors = [
+    '.section-header',
+    '.restaurant-card',
+    '.tm-card',
+    '.cuisine-pill',
+    '.team-card',
+    '.contact-info-card',
+    '.stat-card',
+    '.step-card',
+    '.testimonial-card',
+    '.ai-panel',
+  ];
+
+  document.querySelectorAll(autoSelectors.join(',')).forEach(el => {
+    if (!el.classList.contains('fade-up') && !el.closest('.modal') && !el.closest('.dropdown-menu')) {
+      el.classList.add('tm-reveal');
+    }
+  });
+
+  const els = document.querySelectorAll('.fade-up, .tm-reveal');
   if (!els.length) return;
+
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
   const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
-  }, { threshold: 0.12 });
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
   els.forEach((el, i) => {
-    el.style.transitionDelay = `${i * 0.06}s`;
-    obs.observe(el);
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.95) {
+      el.style.transitionDelay = `${Math.min(i, 6) * 0.04}s`;
+      requestAnimationFrame(() => el.classList.add('visible'));
+    } else {
+      el.style.transitionDelay = `${(i % 6) * 0.055}s`;
+      obs.observe(el);
+    }
+  });
+
+  // Safety fallback so nothing ever stays hidden
+  setTimeout(() => {
+    els.forEach(el => el.classList.add('visible'));
+  }, 1800);
+})();
+
+/* ── Interactive 3D Card Tilt & Specular Gold Glare ────────────── */
+(function init3DTilt() {
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!finePointer || prefersReduced) return;
+
+  const tiltSelectors = [
+    '.restaurant-card',
+    '.hero-card',
+    '.team-card',
+    '.contact-info-card',
+    '.stat-card',
+    '.step-card',
+    '.testimonial-card',
+  ];
+
+  document.querySelectorAll(tiltSelectors.join(',')).forEach(card => {
+    if (card.closest('.modal')) return;
+    card.classList.add('tm-tilt-card');
+
+    const maxTilt = card.classList.contains('hero-card') ? 10 : 6.5;
+    let rafId = null;
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rx = ((0.5 - y) * maxTilt * 2).toFixed(2);
+      const ry = ((x - 0.5) * maxTilt * 2).toFixed(2);
+
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        card.classList.add('is-tilting');
+        card.style.setProperty('--rx', `${rx}deg`);
+        card.style.setProperty('--ry', `${ry}deg`);
+        card.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        card.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+    });
+
+    card.addEventListener('mouseleave', () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      card.classList.remove('is-tilting');
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    });
+  });
+})();
+
+/* ── Scroll Progress Bar & Subtle Parallax ─────────────────────── */
+(function initScrollProgress() {
+  const bar = document.getElementById('tmScrollProgress');
+  const heroBg = document.querySelector('.hero-section .hero-bg');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!bar && !heroBg) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar && docHeight > 0) {
+      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
+      bar.style.width = `${pct.toFixed(2)}%`;
+    }
+    if (heroBg && !prefersReduced && scrollTop < window.innerHeight * 1.2) {
+      heroBg.style.transform = `scale(1.04) translate3d(0, ${(scrollTop * 0.18).toFixed(1)}px, 0)`;
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
+})();
+
+/* ── Ambient 3D Gold Ember Particles ───────────────────────────── */
+(function initGoldParticles() {
+  const canvas = document.getElementById('tmParticlesCanvas');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canvas || prefersReduced) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let particles = [];
+  let animId = null;
+  const count = window.innerWidth < 768 ? 14 : 26;
+
+  const resize = () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  };
+
+  const spawn = (randomY = true) => ({
+    x: Math.random() * width,
+    y: randomY ? Math.random() * height : height + 10,
+    r: Math.random() * 2.2 + 0.8,
+    vy: -(Math.random() * 0.45 + 0.18),
+    vx: (Math.random() - 0.5) * 0.25,
+    alpha: Math.random() * 0.4 + 0.15,
+    phase: Math.random() * Math.PI * 2,
+  });
+
+  resize();
+  particles = Array.from({ length: count }, () => spawn(true));
+  window.addEventListener('resize', resize, { passive: true });
+
+  const draw = () => {
+    if (document.hidden) {
+      animId = requestAnimationFrame(draw);
+      return;
+    }
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.phase += 0.02;
+      p.x += p.vx + Math.sin(p.phase) * 0.15;
+      p.y += p.vy;
+      if (p.y < -12 || p.x < -12 || p.x > width + 12) {
+        particles[i] = spawn(false);
+        continue;
+      }
+      const glow = p.alpha * (0.75 + 0.25 * Math.sin(p.phase * 1.5));
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(232, 197, 109, ${glow.toFixed(3)})`;
+      ctx.fill();
+    }
+    animId = requestAnimationFrame(draw);
+  };
+  draw();
+
+  window.addEventListener('beforeunload', () => {
+    if (animId) cancelAnimationFrame(animId);
   });
 })();
 
