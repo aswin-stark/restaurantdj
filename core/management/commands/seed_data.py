@@ -10,60 +10,416 @@ CUISINES = [
     ('Mexican', '🌮', 7), ('Seafood', '🦞', 8),
 ]
 
+COVER_IMAGES = [
+    'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800',
+    'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800',
+    'https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800',
+    'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=800',
+    'https://images.unsplash.com/photo-1544148103-0773bf10d330?w=800',
+    'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800',
+    'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800',
+    'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=800',
+    'https://images.unsplash.com/photo-1590846406792-0adc7f938f1d?w=800',
+    'https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=800',
+]
+
 RESTAURANTS = [
+    # ── South Indian ──────────────────────────────────────────────────────────
     {
         'name': 'The Madras Kitchen', 'city': 'Chennai', 'neighborhood': 'Anna Nagar',
         'address': '42, 6th Avenue, Anna Nagar', 'state': 'Tamil Nadu', 'pincode': '600040',
-        'description': 'Authentic South Indian cuisine celebrating the flavours of Tamil Nadu.',
+        'tagline': 'Heirloom Chettinad and coastal Tamil recipes',
+        'description': 'Authentic South Indian cuisine celebrating the flavours of Tamil Nadu with stone-ground spices and filter coffee.',
         'price_range': 'mid', 'cuisines': ['South Indian', 'Seafood'],
-        'features': {'has_parking': True, 'has_wifi': True, 'is_wheelchair_accessible': True},
+        'avg_rating': 4.7, 'total_reviews': 285, 'is_featured': True,
+        'features': {'has_parking': True, 'has_wifi': True, 'is_wheelchair_accessible': True, 'is_kid_friendly': True},
         'tables': [
             ('1', 4, 'standard', 1, 'A'), ('2', 2, 'window', 1, 'A'),
             ('3', 6, 'booth', 1, 'B'), ('4', 4, 'standard', 1, 'B'), ('5', 8, 'private', 2, 'P'),
         ],
     },
     {
+        'name': 'Dakshin Courtyard', 'city': 'Bengaluru', 'neighborhood': 'Jayanagar',
+        'address': '18, 11th Main Road, 4th Block, Jayanagar', 'state': 'Karnataka', 'pincode': '560011',
+        'tagline': 'Banana-leaf feasts under heritage courtyard arches',
+        'description': 'Classic Karnataka, Kerala, and Andhra dishes served in an airy terracotta courtyard.',
+        'price_range': 'mid', 'cuisines': ['South Indian'],
+        'avg_rating': 4.6, 'total_reviews': 194, 'is_featured': False,
+        'features': {'has_parking': True, 'has_outdoor_seating': True, 'is_kid_friendly': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 6, 'round', 1, 'B'), ('4', 4, 'standard', 1, 'A'), ('5', 10, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Malabar Spice House', 'city': 'Kochi', 'neighborhood': 'Fort Kochi',
+        'address': '7, Princess Street, Fort Kochi', 'state': 'Kerala', 'pincode': '682001',
+        'tagline': 'Toddy-shop classics elevated by the sea',
+        'description': 'Fragrant appams, Syrian beef roast, and coconut-kissed curries in a restored Dutch-era bungalow.',
+        'price_range': 'fine', 'cuisines': ['South Indian', 'Seafood'],
+        'avg_rating': 4.8, 'total_reviews': 240, 'is_featured': True,
+        'features': {'has_outdoor_seating': True, 'has_wifi': True, 'has_private_dining': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'booth', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Tanjore Tiffin Room', 'city': 'Mumbai', 'neighborhood': 'Bandra West',
+        'address': '14, Pali Hill, Bandra West', 'state': 'Maharashtra', 'pincode': '400050',
+        'tagline': 'Warm South Indian comfort meets craft cocktails',
+        'description': 'Homestyle Tamilian dishes paired with botanical infusions in a cosy vintage bungalow.',
+        'price_range': 'fine', 'cuisines': ['South Indian'],
+        'avg_rating': 4.5, 'total_reviews': 312, 'is_featured': False,
+        'features': {'has_bar': True, 'has_wifi': True, 'has_valet': True, 'has_outdoor_seating': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'outdoor', 1, 'O'), ('4', 6, 'booth', 1, 'B'), ('5', 4, 'standard', 1, 'A'),
+        ],
+    },
+    # ── North Indian ──────────────────────────────────────────────────────────
+    {
         'name': 'Bukhara Garden', 'city': 'Bengaluru', 'neighborhood': 'Indiranagar',
         'address': '100 Feet Road, Indiranagar', 'state': 'Karnataka', 'pincode': '560038',
-        'description': 'Robust North Indian cuisine. Our tandoor burns through the night.',
+        'tagline': 'Slow-simmered dals and live charcoal tandoors',
+        'description': 'Robust North Indian cuisine. Our clay tandoor burns through the night for smoky kebabs and naans.',
         'price_range': 'fine', 'cuisines': ['North Indian'],
-        'features': {'has_parking': True, 'has_outdoor_seating': True, 'has_bar': True},
+        'avg_rating': 4.7, 'total_reviews': 350, 'is_featured': True,
+        'features': {'has_parking': True, 'has_outdoor_seating': True, 'has_bar': True, 'has_valet': True},
         'tables': [
             ('1', 2, 'window', 1, 'A'), ('2', 4, 'standard', 1, 'A'),
             ('3', 4, 'standard', 1, 'B'), ('4', 8, 'private', 2, 'P'), ('5', 6, 'outdoor', 1, 'O'),
         ],
     },
     {
-        'name': 'Sakura House', 'city': 'Mumbai', 'neighborhood': 'Bandra West',
-        'address': 'Linking Road, Bandra West', 'state': 'Maharashtra', 'pincode': '400050',
-        'description': 'Tokyo-trained chefs bring Japanese cuisine to Mumbai.',
-        'price_range': 'luxury', 'cuisines': ['Japanese'],
-        'features': {'has_wifi': True, 'has_bar': True, 'has_private_dining': True},
+        'name': 'Dilli Darbar', 'city': 'Delhi', 'neighborhood': 'Khan Market',
+        'address': '24, Middle Lane, Khan Market', 'state': 'Delhi', 'pincode': '110003',
+        'tagline': 'Royal Mughlai flavours from Old Delhi',
+        'description': 'Velvety butter chicken, seekh kebabs, and saffron biryanis crafted with century-old spice blends.',
+        'price_range': 'mid', 'cuisines': ['North Indian'],
+        'avg_rating': 4.6, 'total_reviews': 410, 'is_featured': False,
+        'features': {'has_wifi': True, 'is_kid_friendly': True, 'accepts_large_groups': True},
         'tables': [
-            ('1', 2, 'bar', 1, 'Bar'), ('2', 2, 'window', 1, 'A'),
-            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'private', 2, 'P'), ('5', 2, 'window', 1, 'B'),
+            ('1', 2, 'standard', 1, 'A'), ('2', 4, 'booth', 1, 'A'),
+            ('3', 6, 'round', 1, 'B'), ('4', 4, 'window', 1, 'A'), ('5', 10, 'private', 2, 'P'),
         ],
     },
     {
+        'name': 'Haveli Heritage', 'city': 'Jaipur', 'neighborhood': 'C-Scheme',
+        'address': '9, Prithviraj Road, C-Scheme', 'state': 'Rajasthan', 'pincode': '302001',
+        'tagline': 'Rajasthani royalty served under candlelit jharokhas',
+        'description': 'Laal maas, ker sangri, and royal thalis inside a sandstone haveli with live folk melodies.',
+        'price_range': 'luxury', 'cuisines': ['North Indian'],
+        'avg_rating': 4.9, 'total_reviews': 275, 'is_featured': True,
+        'features': {'has_parking': True, 'has_valet': True, 'has_private_dining': True, 'has_outdoor_seating': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 6, 'round', 1, 'B'), ('4', 8, 'private', 2, 'P'), ('5', 12, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Pind Balluchi Grill', 'city': 'Pune', 'neighborhood': 'Koregaon Park',
+        'address': 'Lane 7, Koregaon Park', 'state': 'Maharashtra', 'pincode': '411001',
+        'tagline': 'Hearty Punjabi dhaba spirit in a modern bistro',
+        'description': 'Tandoori platters, sarson ka saag, and kulhad lassi in a lively family-friendly setting.',
+        'price_range': 'budget', 'cuisines': ['North Indian'],
+        'avg_rating': 4.3, 'total_reviews': 180, 'is_featured': False,
+        'features': {'has_parking': True, 'is_kid_friendly': True, 'accepts_large_groups': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'standard', 1, 'A'), ('2', 4, 'booth', 1, 'A'),
+            ('3', 6, 'round', 1, 'B'), ('4', 4, 'standard', 1, 'B'), ('5', 8, 'standard', 1, 'C'),
+        ],
+    },
+    # ── Chinese ───────────────────────────────────────────────────────────────
+    {
+        'name': 'Dragon Palace', 'city': 'Hyderabad', 'neighborhood': 'Jubilee Hills',
+        'address': '17, Road No. 1, Jubilee Hills', 'state': 'Telangana', 'pincode': '500033',
+        'tagline': 'Imperial Cantonese dim sum and fiery Schezwan',
+        'description': 'Dim sum carts, Peking duck, and hand-pulled wok noodles in an opulent red-and-gold dining room.',
+        'price_range': 'mid', 'cuisines': ['Chinese'],
+        'avg_rating': 4.5, 'total_reviews': 230, 'is_featured': False,
+        'features': {'has_parking': True, 'has_wifi': True, 'accepts_large_groups': True, 'is_kid_friendly': True},
+        'tables': [
+            ('1', 4, 'standard', 1, 'A'), ('2', 4, 'standard', 1, 'A'),
+            ('3', 8, 'round', 1, 'B'), ('4', 6, 'booth', 1, 'B'), ('5', 4, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Tangra Wok House', 'city': 'Kolkata', 'neighborhood': 'Park Street',
+        'address': '55, Park Street, Mullick Bazar', 'state': 'West Bengal', 'pincode': '700016',
+        'tagline': 'Legendary Kolkata Chinatown flavours',
+        'description': 'Chilli chicken, crispy fried wontons, and smoky Hakka noodles celebrating Tangra heritage.',
+        'price_range': 'budget', 'cuisines': ['Chinese'],
+        'avg_rating': 4.4, 'total_reviews': 315, 'is_featured': False,
+        'features': {'has_wifi': True, 'is_kid_friendly': True, 'accepts_large_groups': True},
+        'tables': [
+            ('1', 2, 'standard', 1, 'A'), ('2', 4, 'booth', 1, 'A'),
+            ('3', 6, 'round', 1, 'B'), ('4', 4, 'window', 1, 'A'), ('5', 8, 'round', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Jade Lantern', 'city': 'Mumbai', 'neighborhood': 'Lower Parel',
+        'address': 'High Street Phoenix, Lower Parel', 'state': 'Maharashtra', 'pincode': '400013',
+        'tagline': 'Contemporary Sichuan dining and tea pairings',
+        'description': 'Truffle edamame dumplings, mapo tofu, and smoked tea cocktails in a moody lantern-lit space.',
+        'price_range': 'luxury', 'cuisines': ['Chinese', 'Japanese'],
+        'avg_rating': 4.8, 'total_reviews': 198, 'is_featured': True,
+        'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'has_wifi': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'booth', 1, 'A'), ('4', 6, 'round', 1, 'B'), ('5', 10, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Bamboo Pavilion', 'city': 'Chennai', 'neighborhood': 'Nungambakkam',
+        'address': '12, Khader Nawaz Khan Road', 'state': 'Tamil Nadu', 'pincode': '600006',
+        'tagline': 'Artisanal dim sum and clay-pot specialities',
+        'description': 'Fresh steamed bao, roasted garlic greens, and Schezwan hotpots served in tranquil bamboo-lined booths.',
+        'price_range': 'mid', 'cuisines': ['Chinese'],
+        'avg_rating': 4.4, 'total_reviews': 142, 'is_featured': False,
+        'features': {'has_parking': True, 'has_wifi': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'booth', 1, 'A'),
+            ('3', 4, 'standard', 1, 'B'), ('4', 6, 'round', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    # ── Italian ───────────────────────────────────────────────────────────────
+    {
         'name': 'Trattoria Roma', 'city': 'Delhi', 'neighborhood': 'Connaught Place',
         'address': 'Block F, Connaught Place', 'state': 'Delhi', 'pincode': '110001',
-        'description': 'Rustic Italian warmth. Fresh pasta made daily.',
+        'tagline': 'Hand-rolled pasta and wood-fired Neapolitan pies',
+        'description': 'Rustic Italian warmth. Fresh pasta made daily with imported San Marzano tomatoes and aged parmesan.',
         'price_range': 'fine', 'cuisines': ['Italian', 'Continental'],
-        'features': {'has_wifi': True, 'has_outdoor_seating': True},
+        'avg_rating': 4.6, 'total_reviews': 265, 'is_featured': True,
+        'features': {'has_wifi': True, 'has_outdoor_seating': True, 'has_bar': True},
         'tables': [
             ('1', 4, 'standard', 1, 'A'), ('2', 2, 'window', 1, 'A'),
             ('3', 4, 'outdoor', 1, 'O'), ('4', 6, 'booth', 1, 'B'), ('5', 4, 'standard', 1, 'B'),
         ],
     },
     {
-        'name': 'Dragon Palace', 'city': 'Hyderabad', 'neighborhood': 'Jubilee Hills',
-        'address': '17, Road No. 1, Jubilee Hills', 'state': 'Telangana', 'pincode': '500033',
-        'description': 'Dim sum carts, Peking duck and fiery Schezwan in Hyderabad.',
-        'price_range': 'mid', 'cuisines': ['Chinese'],
-        'features': {'has_parking': True, 'has_wifi': True},
+        'name': 'Osteria Bella Vista', 'city': 'Mumbai', 'neighborhood': 'Colaba',
+        'address': '31, Apollo Bunder, Colaba', 'state': 'Maharashtra', 'pincode': '400001',
+        'tagline': 'Coastal Tuscan cuisine overlooking the harbour',
+        'description': 'Burrata salads, black truffle tagliolini, and tiramisu paired with curated Italian vintages.',
+        'price_range': 'luxury', 'cuisines': ['Italian'],
+        'avg_rating': 4.8, 'total_reviews': 220, 'is_featured': True,
+        'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'is_wheelchair_accessible': True},
         'tables': [
-            ('1', 4, 'standard', 1, 'A'), ('2', 4, 'standard', 1, 'A'),
-            ('3', 8, 'round', 1, 'B'), ('4', 6, 'standard', 1, 'B'), ('5', 4, 'private', 2, 'P'),
+            ('1', 2, 'window', 1, 'A'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'standard', 1, 'B'), ('4', 6, 'booth', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Napoli Woodfire', 'city': 'Bengaluru', 'neighborhood': 'Koramangala',
+        'address': '80 Feet Road, 4th Block, Koramangala', 'state': 'Karnataka', 'pincode': '560034',
+        'tagline': '48-hour fermented sourdough pizza and gelato',
+        'description': 'Blistered Neapolitan crusts straight from our oak-fired oven alongside creamy risottos.',
+        'price_range': 'mid', 'cuisines': ['Italian'],
+        'avg_rating': 4.5, 'total_reviews': 340, 'is_featured': False,
+        'features': {'has_wifi': True, 'has_outdoor_seating': True, 'is_kid_friendly': True},
+        'tables': [
+            ('1', 2, 'outdoor', 1, 'O'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'booth', 1, 'B'), ('5', 2, 'high_top', 1, 'Bar'),
+        ],
+    },
+    {
+        'name': 'Amalfi Terrace', 'city': 'Pune', 'neighborhood': 'Baner',
+        'address': '104, High Street, Baner', 'state': 'Maharashtra', 'pincode': '411045',
+        'tagline': 'Lemon-grove rooftop Italian dining',
+        'description': 'Sun-drenched rooftop plates of gnocchi, wood-fired calzones, and classic espresso panna cotta.',
+        'price_range': 'mid', 'cuisines': ['Italian', 'Continental'],
+        'avg_rating': 4.4, 'total_reviews': 165, 'is_featured': False,
+        'features': {'has_parking': True, 'has_outdoor_seating': True, 'has_wifi': True, 'has_bar': True},
+        'tables': [
+            ('1', 2, 'outdoor', 2, 'R'), ('2', 4, 'outdoor', 2, 'R'),
+            ('3', 4, 'window', 1, 'A'), ('4', 6, 'standard', 1, 'B'), ('5', 8, 'private', 1, 'P'),
+        ],
+    },
+    # ── Continental ───────────────────────────────────────────────────────────
+    {
+        'name': 'The Verandah Bistro', 'city': 'Bengaluru', 'neighborhood': 'Lavelle Road',
+        'address': '22, Lavelle Road', 'state': 'Karnataka', 'pincode': '560001',
+        'tagline': 'All-day European brunch and candlelit grills',
+        'description': 'Eggs Benedict, herb-crusted salmon, and artisanal steaks served in a glasshouse surrounded by banyans.',
+        'price_range': 'fine', 'cuisines': ['Continental'],
+        'avg_rating': 4.7, 'total_reviews': 290, 'is_featured': True,
+        'features': {'has_parking': True, 'has_outdoor_seating': True, 'has_bar': True, 'has_wifi': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'booth', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Saffron & Sage', 'city': 'Delhi', 'neighborhood': 'Mehrauli',
+        'address': 'Ambawatta One, Mehrauli', 'state': 'Delhi', 'pincode': '110030',
+        'tagline': 'Modern European tasting menus with Qutub views',
+        'description': 'Seasonal tasting plates, slow-braised lamb shanks, and rooftop sundowners facing historic monuments.',
+        'price_range': 'luxury', 'cuisines': ['Continental'],
+        'avg_rating': 4.8, 'total_reviews': 210, 'is_featured': True,
+        'features': {'has_valet': True, 'has_outdoor_seating': True, 'has_bar': True, 'has_private_dining': True},
+        'tables': [
+            ('1', 2, 'outdoor', 2, 'R'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'outdoor', 2, 'R'), ('4', 6, 'standard', 1, 'B'), ('5', 10, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Le Petit Jardin', 'city': 'Kolkata', 'neighborhood': 'Ballygunge',
+        'address': '8, Ballygunge Circular Road', 'state': 'West Bengal', 'pincode': '700019',
+        'tagline': 'French-inspired café plates and warm pastries',
+        'description': 'Quiche Lorraine, ratatouille, and roasted chicken in a quiet garden bungalow.',
+        'price_range': 'mid', 'cuisines': ['Continental'],
+        'avg_rating': 4.5, 'total_reviews': 176, 'is_featured': False,
+        'features': {'has_wifi': True, 'has_outdoor_seating': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 2, 'outdoor', 1, 'O'),
+            ('3', 4, 'outdoor', 1, 'O'), ('4', 4, 'standard', 1, 'A'), ('5', 6, 'round', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Copper Kettle Grill', 'city': 'Hyderabad', 'neighborhood': 'Banjara Hills',
+        'address': 'Road No. 12, Banjara Hills', 'state': 'Telangana', 'pincode': '500034',
+        'tagline': 'Wood-grilled steaks, burgers, and comfort soups',
+        'description': 'Relaxed continental fare with sizzling platters, mac and cheese, and freshly baked sourdough.',
+        'price_range': 'budget', 'cuisines': ['Continental'],
+        'avg_rating': 4.2, 'total_reviews': 155, 'is_featured': False,
+        'features': {'has_parking': True, 'has_wifi': True, 'is_kid_friendly': True},
+        'tables': [
+            ('1', 2, 'standard', 1, 'A'), ('2', 4, 'booth', 1, 'A'),
+            ('3', 4, 'standard', 1, 'B'), ('4', 6, 'booth', 1, 'B'), ('5', 2, 'high_top', 1, 'C'),
+        ],
+    },
+    # ── Japanese ──────────────────────────────────────────────────────────────
+    {
+        'name': 'Sakura House', 'city': 'Mumbai', 'neighborhood': 'Bandra West',
+        'address': 'Linking Road, Bandra West', 'state': 'Maharashtra', 'pincode': '400050',
+        'tagline': 'Edomae sushi counter and robata grill',
+        'description': 'Tokyo-trained chefs bring authentic sushi, sashimi, and charcoal robatayaki to Mumbai.',
+        'price_range': 'luxury', 'cuisines': ['Japanese'],
+        'avg_rating': 4.9, 'total_reviews': 260, 'is_featured': True,
+        'features': {'has_wifi': True, 'has_bar': True, 'has_private_dining': True, 'has_valet': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'private', 2, 'P'), ('5', 2, 'window', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Kuro Ramen Bar', 'city': 'Bengaluru', 'neighborhood': 'MG Road',
+        'address': '45, Church Street, off MG Road', 'state': 'Karnataka', 'pincode': '560001',
+        'tagline': '18-hour tonkotsu broth and crispy gyoza',
+        'description': 'Steaming bowls of ramen, katsu curry, and matcha desserts in an intimate Tokyo-style bar.',
+        'price_range': 'mid', 'cuisines': ['Japanese'],
+        'avg_rating': 4.6, 'total_reviews': 320, 'is_featured': False,
+        'features': {'has_wifi': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 2, 'high_top', 1, 'A'),
+            ('3', 4, 'booth', 1, 'A'), ('4', 4, 'standard', 1, 'B'), ('5', 6, 'booth', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Zen Izakaya', 'city': 'Delhi', 'neighborhood': 'Vasant Vihar',
+        'address': 'Basant Lok Market, Vasant Vihar', 'state': 'Delhi', 'pincode': '110057',
+        'tagline': 'Late-night yakitori, sake flights, and sashimi',
+        'description': 'Energetic Japanese gastropub serving skewers off binchotan charcoal alongside artisanal rolls.',
+        'price_range': 'fine', 'cuisines': ['Japanese'],
+        'avg_rating': 4.7, 'total_reviews': 185, 'is_featured': False,
+        'features': {'has_bar': True, 'has_wifi': True, 'has_private_dining': True, 'has_parking': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 4, 'standard', 1, 'A'),
+            ('3', 4, 'window', 1, 'A'), ('4', 6, 'private', 2, 'P'), ('5', 2, 'high_top', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Okinawa Kitchen', 'city': 'Chennai', 'neighborhood': 'Alwarpet',
+        'address': '3, Boat Club Road, Alwarpet', 'state': 'Tamil Nadu', 'pincode': '600028',
+        'tagline': 'Minimalist teppanyaki and handcrafted sushi',
+        'description': 'Live teppan counters, crisp tempura, and fresh seafood nigiri in a serene zen dining room.',
+        'price_range': 'fine', 'cuisines': ['Japanese', 'Seafood'],
+        'avg_rating': 4.6, 'total_reviews': 148, 'is_featured': False,
+        'features': {'has_parking': True, 'has_valet': True, 'has_private_dining': True, 'is_wheelchair_accessible': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 4, 'standard', 1, 'A'),
+            ('3', 4, 'window', 1, 'A'), ('4', 8, 'private', 2, 'P'), ('5', 6, 'round', 1, 'B'),
+        ],
+    },
+    # ── Mexican ───────────────────────────────────────────────────────────────
+    {
+        'name': 'Casa Guadalajara', 'city': 'Mumbai', 'neighborhood': 'Andheri West',
+        'address': 'Veera Desai Road, Andheri West', 'state': 'Maharashtra', 'pincode': '400053',
+        'tagline': 'Heirloom corn tacos, tableside guac, and mezcal',
+        'description': 'Vibrant Mexican cantina serving slow-braised birria tacos, enchiladas verdes, and churros.',
+        'price_range': 'mid', 'cuisines': ['Mexican'],
+        'avg_rating': 4.5, 'total_reviews': 215, 'is_featured': True,
+        'features': {'has_bar': True, 'has_wifi': True, 'has_outdoor_seating': True, 'accepts_large_groups': True},
+        'tables': [
+            ('1', 2, 'bar', 1, 'Bar'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 4, 'booth', 1, 'A'), ('4', 6, 'round', 1, 'B'), ('5', 8, 'standard', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'El Fuego Cantina', 'city': 'Bengaluru', 'neighborhood': 'HSR Layout',
+        'address': '27th Main Road, Sector 1, HSR Layout', 'state': 'Karnataka', 'pincode': '560102',
+        'tagline': 'Smoky chipotle grills and street-style quesadillas',
+        'description': 'Freshly pressed tortillas, loaded nachos, and smoky fajitas in a lively patio hangout.',
+        'price_range': 'budget', 'cuisines': ['Mexican'],
+        'avg_rating': 4.3, 'total_reviews': 260, 'is_featured': False,
+        'features': {'has_wifi': True, 'has_outdoor_seating': True, 'is_kid_friendly': True},
+        'tables': [
+            ('1', 2, 'high_top', 1, 'A'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 4, 'standard', 1, 'A'), ('4', 6, 'booth', 1, 'B'), ('5', 6, 'outdoor', 1, 'O'),
+        ],
+    },
+    {
+        'name': 'Azteca Rooftop', 'city': 'Delhi', 'neighborhood': 'Hauz Khas',
+        'address': '19, Hauz Khas Village', 'state': 'Delhi', 'pincode': '110016',
+        'tagline': 'Oaxacan moles and sunset margaritas',
+        'description': 'Chef-crafted moles, ceviche tostadas, and tequila flights above the treetops of Deer Park.',
+        'price_range': 'fine', 'cuisines': ['Mexican'],
+        'avg_rating': 4.6, 'total_reviews': 190, 'is_featured': False,
+        'features': {'has_bar': True, 'has_outdoor_seating': True, 'has_wifi': True},
+        'tables': [
+            ('1', 2, 'outdoor', 2, 'R'), ('2', 4, 'outdoor', 2, 'R'),
+            ('3', 4, 'window', 1, 'A'), ('4', 6, 'booth', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    # ── Seafood ───────────────────────────────────────────────────────────────
+    {
+        'name': 'The Coral Shack', 'city': 'Goa', 'neighborhood': 'Anjuna',
+        'address': 'Beach Road, Anjuna', 'state': 'Goa', 'pincode': '403509',
+        'tagline': 'Catch-of-the-day grills right by the waves',
+        'description': 'Goan prawn curry, butter-garlic crab, and charcoal-grilled pomfret with ocean breezes.',
+        'price_range': 'mid', 'cuisines': ['Seafood', 'South Indian'],
+        'avg_rating': 4.7, 'total_reviews': 380, 'is_featured': True,
+        'features': {'has_outdoor_seating': True, 'has_bar': True, 'has_parking': True, 'is_kid_friendly': True},
+        'tables': [
+            ('1', 2, 'outdoor', 1, 'O'), ('2', 4, 'outdoor', 1, 'O'),
+            ('3', 6, 'outdoor', 1, 'O'), ('4', 4, 'standard', 1, 'A'), ('5', 8, 'round', 1, 'B'),
+        ],
+    },
+    {
+        'name': 'Marina Bay Catch', 'city': 'Chennai', 'neighborhood': 'Besant Nagar',
+        'address': '25, Elliot Beach Road, Besant Nagar', 'state': 'Tamil Nadu', 'pincode': '600090',
+        'tagline': 'Fresh coastal catch and pepper-fried prawns',
+        'description': 'Daily auction seafood cooked in classic coastal Tamil, Konkan, and continental styles.',
+        'price_range': 'fine', 'cuisines': ['Seafood'],
+        'avg_rating': 4.6, 'total_reviews': 245, 'is_featured': False,
+        'features': {'has_parking': True, 'has_outdoor_seating': True, 'is_wheelchair_accessible': True, 'has_wifi': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 4, 'window', 1, 'A'),
+            ('3', 4, 'outdoor', 1, 'O'), ('4', 6, 'booth', 1, 'B'), ('5', 8, 'private', 2, 'P'),
+        ],
+    },
+    {
+        'name': 'Konkan Harbour', 'city': 'Mumbai', 'neighborhood': 'Worli',
+        'address': '88, Worli Sea Face', 'state': 'Maharashtra', 'pincode': '400018',
+        'tagline': 'Bombay duck, crab ghee roast, and sea views',
+        'description': 'Refined Konkan and Malvani seafood classics overlooking the Arabian Sea.',
+        'price_range': 'luxury', 'cuisines': ['Seafood', 'North Indian'],
+        'avg_rating': 4.8, 'total_reviews': 270, 'is_featured': True,
+        'features': {'has_valet': True, 'has_bar': True, 'has_private_dining': True, 'has_wifi': True},
+        'tables': [
+            ('1', 2, 'window', 1, 'A'), ('2', 2, 'window', 1, 'A'),
+            ('3', 4, 'standard', 1, 'B'), ('4', 6, 'round', 1, 'B'), ('5', 10, 'private', 2, 'P'),
         ],
     },
 ]
@@ -130,13 +486,15 @@ class Command(BaseCommand):
         owner = User.objects.filter(role='admin').first()
         n = 0
 
-        for d in RESTAURANTS:
+        for idx, d in enumerate(RESTAURANTS):
             slug = slugify(d['name'])
             if Restaurant.objects.filter(slug=slug).exists():
                 continue
 
+            avg_rating = d.get('avg_rating', round(random.uniform(4.2, 4.9), 2))
             rest = Restaurant.objects.create(
                 name=d['name'], slug=slug, owner=owner,
+                tagline=d.get('tagline', ''),
                 description=d['description'],
                 address=d['address'], city=d['city'],
                 neighborhood=d.get('neighborhood', ''),
@@ -144,7 +502,14 @@ class Command(BaseCommand):
                 phone=f'+91 9{random.randint(100000000,999999999)}',
                 price_range=d['price_range'],
                 status='active',
-                is_featured=random.choice([True, False]),
+                is_featured=d.get('is_featured', False),
+                is_verified=True,
+                avg_rating=avg_rating,
+                total_reviews=d.get('total_reviews', random.randint(40, 320)),
+                food_rating=avg_rating,
+                service_rating=max(4.0, round(avg_rating - 0.1, 2)),
+                ambiance_rating=min(5.0, round(avg_rating + 0.1, 2)),
+                cover_image_url=d.get('cover_image_url', COVER_IMAGES[idx % len(COVER_IMAGES)]),
                 opening_time=t(11, 0), closing_time=t(23, 0),
                 **d.get('features', {}),
             )
@@ -159,13 +524,18 @@ class Command(BaseCommand):
                 Table.objects.create(
                     restaurant=rest, table_number=num, capacity=cap,
                     table_type=ttype, floor=floor, section=section, is_active=True,
+                    has_window_view=(ttype == 'window'),
+                    is_private=(ttype == 'private'),
+                    is_outdoor=(ttype == 'outdoor'),
+                    is_round=(ttype == 'round'),
+                    is_accessible=(floor == 1 and ttype in ('standard', 'booth')),
                 )
 
             # Operating hours (integers 0=Mon … 6=Sun)
             for day_int in range(7):
                 RestaurantHours.objects.get_or_create(
                     restaurant=rest, day_of_week=day_int,
-                    defaults={'open_time': t(11, 0), 'close_time': t(23, 0), 'is_open': day_int != 6},
+                    defaults={'open_time': t(11, 0), 'close_time': t(23, 0), 'is_open': True},
                 )
             n += 1
 
